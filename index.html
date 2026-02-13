@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sebuah Pertanyaan...</title>
+    <style>
+        /* --- GAYA UTAMA GAME --- */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Font santai buat mancing */
+            background-color: #fad390; /* Background awal cerah */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+            text-align: center;
+            touch-action: manipulation;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 { color: #e55039; font-size: 1.8rem; margin: 10px; padding: 0 20px; }
+        p { color: #636e72; font-weight: bold; }
+        
+        /* Gambar GIF di layar game utama */
+        #main-gif {
+            width: 220px; border-radius: 15px; margin-bottom: 20px;
+        }
+
+        .btn-area {
+            margin-top: 30px; height: 100px; width: 100%;
+            display: flex; justify-content: center; gap: 20px; position: relative;
+        }
+
+        button {
+            padding: 15px 30px; font-size: 1.2rem; border: none;
+            border-radius: 50px; cursor: pointer; font-weight: bold;
+            transition: transform 0.2s; position: absolute;
+            font-family: inherit;
+        }
+
+        #btn-mau { background-color: #ff6b81; color: white; z-index: 10; left: 55%; transform: translateX(-50%); }
+        #btn-gak { background-color: #dfe4ea; color: #a4b0be; left: 25%; transform: translateX(-50%); }
+
+        /* --- GAYA LAYAR PRANK (ENDING) --- */
+        #prank-screen {
+            display: none; /* Hidden di awal */
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #2d3436; /* Background jadi gelap & serius */
+            color: white;
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 999;
+            padding: 20px; box-sizing: border-box;
+        }
+
+        /* Gaya Meme Ustadz */
+        #ustadz-meme {
+            width: 300px; height: auto; border-radius: 10px;
+            border: 5px solid #d63031; /* Border merah biar tegas */
+            margin-bottom: 20px;
+        }
+
+        .prank-title {
+            color: #d63031; font-size: 2.5rem; margin-bottom: 10px;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        .prank-text {
+            color: #d63031; font-size: 1.5rem; line-height: 1.4; font-weight: bold;
+            /*background-color: #d63031; padding: 10px 20px; border-radius: 10px;*/
+        }
+
+        .tobat-btn {
+            position: relative; margin-top: 30px; background: white; color: #d63031;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="game-area">
+        <img id="main-gif" src="https://media.giphy.com/media/3o7TKoWXm3okO1kgHC/giphy.gif" alt="Cute begging gif">
+        
+        <h1 id="question-text">hai abang dani ku sayaang 💕<br>mau rayain valentine bareng aku gaa? 🥺</h1>
+        <p>Plis jawab mau...</p>
+
+        <div class="btn-area">
+            <button id="btn-gak" onclick="klikGak()">ah ngapain sih</button>
+            <button id="btn-mau" onclick="klikMau()">MAU BANGET!</button>
+        </div>
+    </div>
+
+    <div id="prank-screen">
+        <img id="ustadz-meme" src="https://urbanmuslimz.com/wp-content/uploads/2020/06/Saudi-Cleric-Criticised-After-Claiming-Protesting-Is-Forbidden-in-Islam-500x500.jpg" alt="Meme Ustadz Ceramah">
+        
+        <h1 class="prank-title">ASTAGFIRULLAH!!</h1>
+        
+        <p class="prank-text">ga boleh ya abaaangg<br>valentine bukan budaya kita<br>ini akal2an BARAAAAATTTT!</p>
+        
+        <button class="tobat-btn" onclick="location.reload()">astagfirullah, iyadeh abang tobat</button>
+        <p style="font-size: 0.8rem; margin-top: 20px; color: #bbb;">(Allah is watching you abang️)</p>
+    </div>
+
+    <script>
+        const btnMau = document.getElementById('btn-mau');
+        const btnGak = document.getElementById('btn-gak');
+        const questionText = document.getElementById('question-text');
+        const mainGif = document.getElementById('main-gif');
+        
+        let attempts = 0;
+        const maxAttempts = 5; // 5 kali lari baru nyerah
+        let isGameOver = false;
+
+        // Ledekan pas ngejar tombol
+        const ledekan = ["lah gak kena 😜", "kejar terooos 🏃💨", "nyahahaha lambat nih abang! 😝", "ayo semangat sayang ngejarnya!", "wakakak yaudah nih klik..."];
+
+        // FUNGSI TOMBOL KABUR
+        function moveButton() {
+            if (isGameOver) return;
+
+            attempts++;
+            if (attempts < maxAttempts) {
+                questionText.innerText = ledekan[attempts - 1];
+                if (attempts === 2) mainGif.src = "https://media.giphy.com/media/ZqlvCTNHpqrio/giphy.gif"; // Ganti GIF ketawa
+
+                const x = Math.random() * (window.innerWidth - 150);
+                const y = Math.random() * (window.innerHeight - 150);
+                btnMau.style.position = 'fixed';
+                btnMau.style.left = x + 'px';
+                btnMau.style.top = y + 'px';
+                btnMau.style.transform = 'none';
+            } else {
+                // FASE NYERAH (Pancingan Terakhir)
+                isGameOver = true;
+                questionText.innerText = "wakakak yaudah nih klik";
+                mainGif.src = "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"; // GIF kucing nurut
+
+                btnMau.style.position = 'relative';
+                btnMau.style.left = '0';
+                btnMau.style.top = '0';
+                btnMau.style.transform = 'scale(1.5)';
+                btnMau.style.backgroundColor = '#2ecc71'; // Jadi hijau (mengundang)
+                btnMau.innerText = "MAU AZKA SAYAAAAAAANG";
+                
+                btnMau.removeEventListener('mouseover', moveButton);
+                btnMau.removeEventListener('touchstart', moveButton);
+            }
+        }
+
+        // Trigger kabur
+        btnMau.addEventListener('mouseover', moveButton);
+        btnMau.addEventListener('touchstart', (e) => { if (!isGameOver) { e.preventDefault(); moveButton(); }});
+
+        // FUNGSI KLIK TOMBOL MAU (PLOT TWIST NYA DISINI)
+        function klikMau() {
+            if (isGameOver) {
+                // Tampilkan Layar Prank!
+                document.getElementById('prank-screen').style.display = 'flex';
+                // Sembunyikan layar game biar fokus ke prank
+                document.getElementById('game-area').style.display = 'none';
+            } else {
+                moveButton(); // Kalau hoki keklik pas lari
+            }
+        }
+
+        // Fungsi klik tombol Gak
+        function klikGak() {
+            alert("ih parah bgt ga mau. aku sedih 😭😭");
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btnGak.style.position = 'fixed'; btnGak.style.left = x + 'px'; btnGak.style.top = y + 'px';
+        }
+
+    </script>
+</body>
+</html>
